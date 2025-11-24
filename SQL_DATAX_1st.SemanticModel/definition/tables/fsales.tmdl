@@ -1,0 +1,143 @@
+table fsales
+	lineageTag: b43f2c70-e121-44ed-ad06-a443058fd498
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5b2c0912-c5e8-430d-8516-b7e1ebc8e1fd
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1923f7cd-d625-4a12-a57f-fedf7964719c
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		variation Variation
+			isDefault
+			relationship: 0e175289-838b-409d-84a1-0517760148bd
+			defaultHierarchy: LocalDateTable_71faa539-f092-43fa-9d64-1a59787cf96a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8407765b-5fd5-4e0a-81f9-4240ccf92831
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		variation Variation
+			isDefault
+			relationship: 4700410b-ebf4-4ebe-b35e-25f9dfb0d5ee
+			defaultHierarchy: LocalDateTable_7309857f-98e5-4154-a014-53f4482e5046.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: 02198cb5-724f-48ad-b126-982f0b4f1183
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cbfa7adc-c1f1-42bc-b4d8-cc47b31b9dc5
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b091ea37-d250-413b-a8b9-ae34dfb03933
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 9756819e-c302-40a1-a3bf-b0fd3643fbce
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: d36c1a55-446e-43fd-9aff-258b70f2aa68
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		lineageTag: 3f78c3e8-3ccd-4e37-986a-8c620919f9a5
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountPct
+		dataType: double
+		lineageTag: b66c0355-e3ec-4dab-9760-c836b4dfc2b9
+		summarizeBy: sum
+		sourceColumn: DiscountPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount
+		dataType: double
+		lineageTag: dd3e156f-ff54-4dfa-895c-5855c2460d9d
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetSales
+		dataType: double
+		lineageTag: 185ddbf1-b0b1-4fc7-96d3-86af15ac591a
+		summarizeBy: sum
+		sourceColumn: NetSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fsales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    HeavyPowerNutritionDWH = Source{[Name="HeavyPowerNutritionDWH"]}[Data],
+				    dbo_fsales = HeavyPowerNutritionDWH{[Schema="dbo",Item="fsales"]}[Data]
+				in
+				    dbo_fsales
+
+	annotation PBI_ResultType = Table
+

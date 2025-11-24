@@ -1,0 +1,97 @@
+table freturns
+	lineageTag: b6cf8593-dd38-47d5-bb11-a2abb160f9d8
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1b4d4356-40f7-475c-87d3-4b7eb9df1217
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 64cf5e39-ef86-4986-8751-5619e93bd1b1
+			defaultHierarchy: LocalDateTable_34f71fa3-b976-4c95-8f27-99face40b2c9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9e1623ad-8d98-491e-8a41-8415d25f5165
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: 4d36f408-bba4-4e1f-b90d-6f201ebb70e8
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c180c8ff-7dc2-4bbc-b046-b4bd9b5c0a21
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 00a4bdd6-8098-44bb-87ba-cc9026545cbb
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: be7f0a97-209b-4bb5-a3d3-40cc01bd600e
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 636bdd69-4690-4f55-92df-0d302d4775c5
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnAmount
+		dataType: double
+		lineageTag: 1195478b-c7b1-4bc3-9063-573462594493
+		summarizeBy: sum
+		sourceColumn: ReturnAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition freturns = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    HeavyPowerNutritionDWH = Source{[Name="HeavyPowerNutritionDWH"]}[Data],
+				    dbo_freturns = HeavyPowerNutritionDWH{[Schema="dbo",Item="freturns"]}[Data]
+				in
+				    dbo_freturns
+
+	annotation PBI_ResultType = Table
+

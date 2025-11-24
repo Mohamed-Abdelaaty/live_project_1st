@@ -1,0 +1,80 @@
+table dimcustomer
+	lineageTag: 00de724a-a60c-40ed-82f8-81714fd5b0de
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 70c6b841-72fe-4ac3-85e1-48747945ff4e
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: af311ebb-7e65-4e3e-ae08-9e083b865ebb
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessType
+		dataType: string
+		lineageTag: 54f982a3-04b7-405c-8ae4-ef8fe423839b
+		summarizeBy: none
+		sourceColumn: BusinessType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityName
+		dataType: string
+		lineageTag: c0dc5f05-e512-4c53-b2ee-a33f29061d85
+		summarizeBy: none
+		sourceColumn: CityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: fce08f07-b698-4a22-8343-4ccbf9c73390
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateName
+		dataType: string
+		lineageTag: d574652c-0df7-4b6b-b5f4-977cad37b7cc
+		summarizeBy: none
+		sourceColumn: StateName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: f3a22b3e-0a3c-4f5d-aa3f-f96932c162cd
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: bc23624d-4a8e-4634-a125-832688202415
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimcustomer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    HeavyPowerNutritionDWH = Source{[Name="HeavyPowerNutritionDWH"]}[Data],
+				    dbo_dimcustomer = HeavyPowerNutritionDWH{[Schema="dbo",Item="dimcustomer"]}[Data]
+				in
+				    dbo_dimcustomer
+
+	annotation PBI_ResultType = Table
+

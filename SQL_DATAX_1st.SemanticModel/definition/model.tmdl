@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dimcustomer","dimproduct","freturns","fsales","my calculations"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dimcustomer
+ref table dimproduct
+ref table freturns
+ref table DateTableTemplate_9591f3e8-b1f0-4c98-99d2-d271b1073e0b
+ref table fsales
+ref table LocalDateTable_71faa539-f092-43fa-9d64-1a59787cf96a
+ref table LocalDateTable_7309857f-98e5-4154-a014-53f4482e5046
+ref table Calendar
+ref table LocalDateTable_609157f2-2cbc-4f45-9bad-6f9ad56a1384
+ref table LocalDateTable_34f71fa3-b976-4c95-8f27-99face40b2c9
+ref table 'my calculations'
+
+ref cultureInfo en-US
+

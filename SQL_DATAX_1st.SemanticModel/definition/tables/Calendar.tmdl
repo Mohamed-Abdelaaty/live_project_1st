@@ -1,0 +1,52 @@
+table Calendar
+	lineageTag: 1d013b1f-6b25-4666-bd08-5222fb01d7ea
+
+	column Date
+		formatString: Long Date
+		lineageTag: e60206cd-ba9f-43d5-bf52-1e0c6d0a1a5b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: d73822c4-d22a-488b-812f-5b22ef5b52eb
+			defaultHierarchy: LocalDateTable_609157f2-2cbc-4f45-9bad-6f9ad56a1384.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month_number = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 846bd073-2e2f-4bab-9a35-2b10436ed0eb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_name = FORMAT('Calendar'[Date],"MMM")
+		lineageTag: f3e879ba-b0fa-45bd-ac6c-b40d98b8806e
+		summarizeBy: none
+		sortByColumn: Month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q"&QUARTER('Calendar'[Date])
+		lineageTag: 81f4c710-5536-4bd7-83e9-7a5ba6e7798f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Calendar'[Date])
+		formatString: 0
+		lineageTag: c47dd203-20c0-4f30-8507-af5c4b71905e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR("12/29/2010","11/30/2013")
+
+	annotation PBI_Id = 977db2c4e29c4564abbde504bccdba74
+

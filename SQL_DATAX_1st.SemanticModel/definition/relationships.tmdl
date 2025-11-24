@@ -1,0 +1,44 @@
+relationship 0e175289-838b-409d-84a1-0517760148bd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fsales.DueDate
+	toColumn: LocalDateTable_71faa539-f092-43fa-9d64-1a59787cf96a.Date
+
+relationship 4700410b-ebf4-4ebe-b35e-25f9dfb0d5ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fsales.ShipDate
+	toColumn: LocalDateTable_7309857f-98e5-4154-a014-53f4482e5046.Date
+
+relationship AutoDetected_18f99fc5-001f-4bb6-9ac2-83aaaa49a646
+	fromColumn: freturns.CustomerKey
+	toColumn: dimcustomer.CustomerKey
+
+relationship AutoDetected_3e3016f5-6b90-48bd-b9af-a6e6c42a071f
+	fromColumn: fsales.CustomerKey
+	toColumn: dimcustomer.CustomerKey
+
+relationship AutoDetected_d1d51a32-9c2f-42c8-a8f8-34fb2fefea78
+	fromColumn: freturns.ProductKey
+	toColumn: dimproduct.ProductKey
+
+relationship AutoDetected_d08c3ef4-ec17-4cb3-8da3-a4730e37dac5
+	fromColumn: fsales.ProductKey
+	toColumn: dimproduct.ProductKey
+
+relationship d73822c4-d22a-488b-812f-5b22ef5b52eb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_609157f2-2cbc-4f45-9bad-6f9ad56a1384.Date
+
+relationship 4148dfbc-4872-fbed-a673-58abb9cc3849
+	fromColumn: fsales.OrderDate
+	toColumn: Calendar.Date
+
+relationship 64cf5e39-ef86-4986-8751-5619e93bd1b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: freturns.OrderDate
+	toColumn: LocalDateTable_34f71fa3-b976-4c95-8f27-99face40b2c9.Date
+
+relationship 6742c0c3-92da-9648-1634-5ebb472d1d7f
+	fromColumn: freturns.ReturnDate
+	toColumn: Calendar.Date
+

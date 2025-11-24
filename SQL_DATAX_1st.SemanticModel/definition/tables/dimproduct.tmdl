@@ -1,0 +1,64 @@
+table dimproduct
+	lineageTag: 15469080-9589-4527-983e-456f3de66111
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ac856ba5-b113-48ed-9036-a3f5cefb955e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: a9e369e9-11ba-481b-a8cb-4a45dea4c6ec
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 0f9f2c51-dbad-40eb-8130-76753db8c196
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column Detail
+		dataType: string
+		lineageTag: 96348c49-5262-40c4-943f-f3974f38c600
+		summarizeBy: none
+		sourceColumn: Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoryName
+		dataType: string
+		lineageTag: c5469abf-6c56-491f-84db-70699b9ff237
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: a2644a64-a15a-4de8-850e-25da0727d80d
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimproduct = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("."),
+				    HeavyPowerNutritionDWH = Source{[Name="HeavyPowerNutritionDWH"]}[Data],
+				    dbo_dimproduct = HeavyPowerNutritionDWH{[Schema="dbo",Item="dimproduct"]}[Data]
+				in
+				    dbo_dimproduct
+
+	annotation PBI_ResultType = Table
+
