@@ -1,0 +1,27 @@
+function YoY_diff =
+		(_measure: expr) =>
+				VAR CY = _measure
+				VAR LY = CALCULATE(
+					_measure,
+					DATEADD(
+						'Calendar'[Date],
+						-1,
+						YEAR
+					)
+				)
+				VAR DIFF = DIVIDE(
+					CY - LY,
+					LY
+				)
+				VAR DESIGN = FORMAT(
+					DIFF,
+					"0.0%;0.0%"
+				)
+				RETURN
+					IF(
+						DIFF > 0,
+						UNICHAR(129029) & " " & DESIGN,
+						UNICHAR(129031) & " " & DESIGN
+					)
+	lineageTag: 123954ea-3b8c-49b6-ae37-b3562ee190a7
+

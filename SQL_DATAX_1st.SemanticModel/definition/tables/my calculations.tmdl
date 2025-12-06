@@ -1,100 +1,102 @@
-	table 'my calculations'
-		lineageTag: 75864d7e-ca80-4072-bf5b-d3809f0c107d
+table 'my calculations'
+	lineageTag: 75864d7e-ca80-4072-bf5b-d3809f0c107d
 
-		column Column1
-			dataType: string
-			lineageTag: af401177-9c5e-45ee-95af-87ddc9f8632b
-			summarizeBy: none
-			sourceColumn: Column1
+	measure Revenue = SUM(fsales[NetSales])
+		formatString: #,0.0
+		lineageTag: d2e13723-7994-41ac-9dc0-9179e7136000
 
-			annotation SummarizationSetBy = Automatic
+	measure Quantity = SUM(fsales[OrderQuantity])
+		formatString: #,0
+		lineageTag: 18f2c879-986b-46be-9ff2-898a7161e96f
 
-		partition 'my calculations' = m
-			mode: import
-			source =
-					let
-					    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
-					    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
-					in
-					    #"Changed Type"
+	measure #Orders = DISTINCTCOUNT(fsales[SalesOrderNumber])
+		formatString: #,0
+		lineageTag: 4ec99a18-6739-42bc-a0dd-ce9bdcc4860f
 
-		annotation PBI_ResultType = Table
+	measure COGS = SUMX(fsales,fsales[UnitCost]*fsales[OrderQuantity])
+		formatString: #,0.0
+		lineageTag: 54c04f7a-c1d2-4f6d-8f8e-8a0aa363b457
 
+	measure Discounts = SUM(fsales[DiscountAmount])
+		formatString: #,0.0
+		lineageTag: 0fd86e10-3674-42bd-89e4-2486661b5e69
 
+	measure Returns = SUM(freturns[ReturnAmount])
+		formatString: #,0.0
+		lineageTag: 12d939d5-1e03-4d97-a57e-530340ba1156
 
-createOrReplace
+	measure 'Gross Profit' = [Revenue] - [COGS]
+		formatString: #,0.0
+		lineageTag: 27dadf54-2e0c-4b0c-a9cd-c8c2d808a262
 
-	ref table Calculations
+	measure 'Gross Margin' = DIVIDE([Gross Profit],[Revenue])
+		formatString: 0.0%
+		lineageTag: cdf4c76b-f1f2-426d-a56c-3e22104b9ee4
 
-		measure Revenue
-			expression: SUM(fsales[SalesAmount])
-			formatString: "#,0.0"
+	measure AOV = DIVIDE([Revenue],[#Orders])
+		formatString: #,0.0
+		lineageTag: a6c63a0c-7e16-41f3-951d-182661fe0da2
 
-		measure Quantity
-			expression: SUM(fsales[Quantity])
-			formatString: "#,0"
+	measure 'Avg Price' = DIVIDE([Revenue],[Quantity])
+		formatString: #,0.0
+		lineageTag: ba08588b-73e5-4e30-80af-be5c52c5d763
 
-		measure '#Orders'
-			expression: DISTINCTCOUNT(fsales[OrderNumber])
-			formatString: "#,0"
+	measure 'Units per Order' = DIVIDE([Quantity],[#Orders])
+		formatString: #,0.0
+		lineageTag: 7dc5a5b7-fe2f-4500-9534-ab0285795760
 
-		measure COGS
-			expression: SUM(fsales[Cost])
-			formatString: "#,0.0"
+	measure 'Total Customers' = DISTINCTCOUNT(dimcustomer[CustomerKey])
+		formatString: #,0
+		lineageTag: 29a4cca9-f735-45a7-bb17-b02569940949
 
-		measure Discounts
-			expression: SUM(fsales[DiscountAmount])
-			formatString: "#,0.0"
+	measure 'Average Discount' = DIVIDE([Discounts],[#Orders])
+		formatString: #,0.0
+		lineageTag: fdfb54b2-4413-4fd0-80cd-6ccb69aa26b9
 
-		measure Returns
-			expression: SUM(freturns[ReturnAmount])
-			formatString: "#,0.0"
+	measure 'Return Rate' = DIVIDE([Returns],[Revenue])
+		formatString: 0.0%
+		lineageTag: e1dec605-d0de-4d74-94df-7f116dac95ab
 
-		measure 'Gross Profit'
-			expression: [Revenue] - [COGS]
-			formatString: "#,0.0"
+	measure 'Sales YTD' = TOTALYTD([Revenue], Calendar[Date])
+		formatString: #,0.0
+		lineageTag: fefd87a0-80fc-4f9e-8982-0ffff2dfb86d
 
-		measure 'Gross Margin'
-			expression: DIVIDE([Gross Profit],[Revenue])
-			formatString: "0.0%"
+	measure 'Sales LY' = CALCULATE([Revenue], SAMEPERIODLASTYEAR(Calendar[Date]))
+		formatString: #,0.0
+		lineageTag: d24d2c9d-21c5-429f-af29-8362296db765
 
-		measure 'Net Sales'
-			expression: [Revenue] - [Returns] - [Discounts]
-			formatString: "#,0.0"
+	measure 'Sales Growth %' = DIVIDE([Revenue] - [Sales LY],[Sales LY])
+		formatString: 0.0%
+		lineageTag: ee504e98-0893-4c2d-9b1f-1f2693505691
 
-		measure 'AOV'
-			expression: DIVIDE([Revenue],[#Orders])
-			formatString: "#,0.0"
+	measure YoY(Revenue) = YoY_diff([Revenue])
+		lineageTag: bb5cef40-1a54-499a-aaf5-dfb3dfc8160a
 
-		measure 'Avg Price'
-			expression: DIVIDE([Revenue],[Quantity])
-			formatString: "#,0.0"
+	measure 'YoY(Gross Profit)' = YoY_diff([Gross Profit])
+		lineageTag: 1a1e2b3c-0000-0000-0000-000000000001
 
-		measure 'Units per Order'
-			expression: DIVIDE([Quantity],[#Orders])
-			formatString: "#,0.0"
+	measure 'YoY(COGS)' = YoY_diff([COGS])
+		lineageTag: 1a1e2b3c-0000-0000-0000-000000000002
 
-		measure 'Total Customers'
-			expression: DISTINCTCOUNT(dimcustomer[CustomerKey])
-			formatString: "#,0"
+	measure 'YoY(Quantity)' = YoY_diff([Quantity])
+		lineageTag: 1a1e2b3c-0000-0000-0000-000000000003
 
-		measure 'Average Discount'
-			expression: DIVIDE([Discounts],[#Orders])
-			formatString: "#,0.0"
+	column Column1
+		dataType: string
+		lineageTag: af401177-9c5e-45ee-95af-87ddc9f8632b
+		summarizeBy: none
+		sourceColumn: Column1
 
-		measure 'Return Rate'
-			expression: DIVIDE([Returns],[Revenue])
-			formatString: "0.0%"
+		annotation SummarizationSetBy = Automatic
 
-		measure 'Sales YTD'
-			expression: TOTALYTD([Revenue], Calendar[Date])
-			formatString: "#,0.0"
+	partition 'my calculations' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
 
-		measure 'Sales LY'
-			expression: CALCULATE([Revenue], SAMEPERIODLASTYEAR(Calendar[Date]))
-			formatString: "#,0.0"
-
-		measure 'Sales Growth %'
-			expression: DIVIDE([Revenue] - [Sales LY],[Sales LY])
-			formatString: "0.0%"
+	annotation PBI_ResultType = Table
 

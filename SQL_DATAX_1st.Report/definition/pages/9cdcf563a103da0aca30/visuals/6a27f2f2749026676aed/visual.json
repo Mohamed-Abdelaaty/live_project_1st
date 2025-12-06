@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "6a27f2f2749026676aed",
+  "position": {
+    "x": 79.484117506567955,
+    "y": 227.44685932648676,
+    "z": 1,
+    "height": 300.81681394793407,
+    "width": 299.59398137090994,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "my calculations"
+                    }
+                  },
+                  "Property": "YoY(Revenue)"
+                }
+              },
+              "queryRef": "my calculations.YoY(Revenue)",
+              "nativeQueryRef": "YoY(Revenue)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
